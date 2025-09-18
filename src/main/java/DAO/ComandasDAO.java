@@ -1,5 +1,5 @@
 package DAO;
-
+import Model.Comandas;
 import Conexao.Conexao;
 import java.sql.Connection;
 import java.sql.Date;
@@ -13,16 +13,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ComandasDAO{
-    public void incluir(){
+    public void incluir(Comandas comanda){
 
         Connection con = Conexao.getConexao();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO CURSO (nome) VALUES (?)");
-            stmt.setString(1, curso.getNome());
+            stmt = con.prepareStatement("INSERT INTO COMANDAS (nome) VALUES (?)");
+            stmt.setString(1, comanda.getNome());
             stmt.executeUpdate();
-            System.out.println("Curso " + curso.getNome() + " inserido com sucesso");
+            System.out.println("Comanda " + comanda.getNome() + " inserida com sucesso");
         } catch (SQLException ex) {
             ex.printStackTrace();
             throw new RuntimeException("Erro ao inserir informação no banco de dados");
@@ -33,22 +33,22 @@ public class ComandasDAO{
     }
 
 
-    public void alterar(Curso curso) {
+    public void alterar(Comandas comanda) {
 
         Connection con = Conexao.getConexao();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE CURSO SET nome = ? where id = ? ");
+            stmt = con.prepareStatement("UPDATE COMANDAS SET nome = ? where id = ? ");
 
-            stmt.setString(1, curso.getNome());
+            stmt.setString(1, comanda.getNome());
 
-            stmt.setInt(2, curso.getId());
+            stmt.setInt(2, comanda.getId());
 
 
             stmt.executeUpdate();
 
-            System.out.println("Curso " + curso.getNome() + " alterado com sucesso");
+            System.out.println("Comanda " + comanda.getNome() + " alterado com sucesso");
 
 
         } catch (SQLException ex) {
@@ -65,7 +65,7 @@ public class ComandasDAO{
 
 
 
-    public void excluir(Curso curso) {
+    public void excluir(Comandas comanda) {
 
         Connection con = Conexao.getConexao();
         PreparedStatement stmt = null;
@@ -73,12 +73,12 @@ public class ComandasDAO{
         try {
             stmt = con.prepareStatement("DELETE from CURSO WHERE id = ?");
 
-            stmt.setInt(1, curso.getId());
+            stmt.setInt(1, comanda.getId());
 
 
             stmt.executeUpdate();
 
-            System.out.println("Curso " + curso.getNome() + " excluído com sucesso");
+            System.out.println("Comanda " + comanda.getNome() + " excluída com sucesso");
 
 
         } catch (SQLException ex) {
@@ -94,29 +94,29 @@ public class ComandasDAO{
 
 
 
-    public List<Curso> consulta(){
+    public List<Comandas> consulta(){
         Connection con = Conexao.getConexao();
         PreparedStatement stmt = null;
 
         ResultSet rs = null;
 
 
-        List<Curso> cursos = new ArrayList<Curso>();
+        List<Comandas> comanda = new ArrayList<Comandas>();
 
 
         try{
 
-            stmt = con.prepareStatement("select id, nome from CURSO");
+            stmt = con.prepareStatement("select id, nome from COMANDAS");
             rs = stmt.executeQuery();
 
             while (rs.next()){
-                Curso curso =  new Curso();
+                Comandas comanda =  new Comandas();
 
-                curso.setId(rs.getInt("id"));
-                curso.setNome(rs.getString("nome"));
+                comanda.setId(rs.getInt("id"));
+                comanda.setNome(rs.getString("nome"));
 
 
-                cursos.add(curso);
+                comanda.add(comanda);
 
             }
 
@@ -131,7 +131,7 @@ public class ComandasDAO{
 
         }
 
-        return cursos;
+        return comanda;
 
 
     }

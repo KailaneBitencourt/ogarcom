@@ -17,17 +17,43 @@ public class Comandas {
 
     public void criarPedido(int idProduto, int qtd){
 
-        /* Fazer verificação de existencia de pedido; caso o produto já tenha sido pedido anteriormente,
-        * só adiciona mais a quantidade pré-existente; caso contrário, cria mais um objeto para registrar
-        * o pedido feito.*/
+        for (Pedidos p : listaPedidos) {
+            if (p.getIdProduto() == idProduto) {
+                // Se o produto existir vai ser somado a qtd
+                p.setQtd(p.getQtd() + qtd);
+                return;
+            }
+        }
 
         Pedidos pedido = new Pedidos(idProduto, qtd);
         listaPedidos.add(pedido);
     }
 
     public void editarPedido(int idProduto){
-
+            //fazer
     }
+
+    public void deletarPedido(int idProduto) {
+        for (Pedidos p : listaPedidos) {
+            if (p.getIdProduto() == idProduto) {
+                listaPedidos.remove(p);
+                System.out.println("PEDIDO REMOVIDO!");
+                return;
+            }
+        }
+        System.out.println("PEDIDO NÃO ENCOTRADO. TENTE NOVAMENTE!");
+    }
+
+    public void listarPedidos() {
+        if (listaPedidos.isEmpty()) {
+            System.out.println("Ainda não foi realizado nenhum pedido!");
+        } else {
+            for (Pedidos p : listaPedidos) {
+                System.out.println("PRODUTO: " + p.getIdProduto() + " - QUANTIDADE: " + p.getQtd());
+            }
+        }
+    }
+
 
     // Lista de getters e setters para cada atributo
 
@@ -48,4 +74,7 @@ public class Comandas {
 
     public float getPrecoFinal() {return precoFinal;}
     public void setPrecoFinal(float precoFinal) {this.precoFinal = precoFinal;}
+
+    public void add(Comandas comanda) {
+    }
 }
